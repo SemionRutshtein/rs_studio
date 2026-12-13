@@ -531,3 +531,28 @@
     gap: 20px;
   }
 }
+
+/* ═══ Real cases: result list + actions ═══ */
+ul.panel-result {
+  list-style: none;
+}
+
+ul.panel-result li + li {
+  margin-top: 8px;
+}
+
+.panel-header:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.panel-cta-muted {
+  color: var(--text-muted);
+  border-bottom-color: var(--border);
+}

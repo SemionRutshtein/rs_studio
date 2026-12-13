@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
+import { CASES } from '../data/cases'
 import './Cases.css'
 
 // Canvas animation for Panel 1 — Data Stream
@@ -105,187 +107,80 @@ function NeuralLink() {
   )
 }
 
-// Animation 6 — Reveal Audit
-function RevealAudit() {
-  return (
-    <div className="reveal-audit">
-      <div className="r-scanner" />
-      <div className="reveal-doc">
-        <div className="r-line" data-line="1">Invoice Processing ₪3,200/month saved</div>
-        <div className="r-line" data-line="2">Support Bot ₪4,800/month saved</div>
-        <div className="r-line" data-line="3">Automated Reporting ₪7,000/month saved</div>
-        <div className="r-line" style={{ opacity: 0.05 }}>Database migration review pending</div>
-        <div className="r-line" style={{ opacity: 0.05 }}>Legacy systems architecture upgrade</div>
-      </div>
-    </div>
-  )
+const ANIMATIONS = {
+  stream: DataStreamCanvas,
+  pulse: ReactivePulse,
+  grid: GridRise,
+  cards: GlassCards,
+  network: NeuralLink,
 }
 
-const PANELS = [
-  {
-    titleClass: 'text-red',
-    title: 'Invoice-to-ERP Pipeline',
-    preview: 'Replaced 40% of manual entry workload using LLMs',
-    animation: DataStreamCanvas,
-    meta: [
-      { label: 'Client', value: 'Finance department, 500+ invoices/month' },
-      { label: 'Problem', value: '3 staff spending 40% of time on manual invoice entry' },
-      {
-        label: 'What we built',
-        value: 'Python + LLM pipeline: OCR reads PDF → LLM validates totals → auto-pushes to accounting ERP via API.',
-      },
-      {
-        label: 'Tech utilized',
-        badges: ['[Python]', '[Claude API]', '[n8n]', '[REST API]', '[AWS Lambda]'],
-      },
-    ],
-    result: 'Invoice processing time: 45 minutes → 8 seconds.\n3 staff reassigned to higher-value work.',
-  },
-  {
-    titleClass: 'text-gold',
-    title: 'Real Estate Closer Bot',
-    preview: 'Qualified leads and booked viewings 24/7 on WhatsApp',
-    animation: ReactivePulse,
-    meta: [
-      { label: 'Client', value: 'Real estate agency, Tel Aviv' },
-      { label: 'Problem', value: 'Agents missing leads outside business hours' },
-      {
-        label: 'What we built',
-        value: 'WhatsApp bot (Twilio + Claude API): greets, qualifies by budget/area, sends Calendly link automatically.',
-      },
-      {
-        label: 'Tech utilized',
-        badges: ['[Claude AI]', '[Twilio]', '[Node.js]', '[MongoDB]', '[Calendly API]'],
-      },
-    ],
-    result: 'Lead response time: 4 hours → 90 seconds.\n23% increase in booked viewings in month 1.',
-  },
-  {
-    titleClass: 'text-red',
-    title: 'E-Commerce Event Layer',
-    preview: 'Real-time inventory sync handling 10,000+ users',
-    animation: GridRise,
-    meta: [
-      { label: 'Client', value: 'E-commerce platform outgrowing Shopify' },
-      { label: 'Problem', value: 'Inventory sync failures, 2-3 second page loads, lost sales' },
-      {
-        label: 'What we built',
-        value: 'PostgreSQL primary + Redis cache layer + Kafka event bus for real-time inventory state management.',
-      },
-      {
-        label: 'Tech utilized',
-        badges: ['[PostgreSQL]', '[Redis]', '[Apache Kafka]', '[AWS RDS]', '[Docker]'],
-      },
-    ],
-    result: 'Page load: 2.8s → 180ms.\nZero inventory sync failures since deployment. Handles 10,000+ concurrent users.',
-  },
-  {
-    titleClass: 'text-gold',
-    title: 'Executive Intelligence Dashboard',
-    preview: 'Unified real-time data spanning 6 disparate APIs',
-    animation: GlassCards,
-    meta: [
-      { label: 'Client', value: 'SaaS company CEO' },
-      { label: 'Problem', value: 'KPIs scattered across 6 different tools, no single view' },
-      {
-        label: 'What we built',
-        value:
-          'React + Next.js private portal. Real-time data from all APIs. Bot conversation stats, automation savings, system health — all in one view with role-based access.',
-      },
-      {
-        label: 'Tech utilized',
-        badges: ['[React]', '[Next.js]', '[Node.js]', '[MongoDB]', '[Chart.js]', '[AWS]'],
-      },
-    ],
-    result: 'CEO reduced weekly reporting prep from 3 hours to 0.\nFull operational visibility in one screen.',
-  },
-  {
-    titleClass: 'text-red',
-    title: 'Omnichannel Commerce Sync',
-    preview: 'Eliminated 4 manual data-entry steps per order',
-    animation: NeuralLink,
-    meta: [
-      { label: 'Client', value: 'Multi-channel retailer (5+ SaaS tools)' },
-      { label: 'Problem', value: 'Sale in Shopify required manual updates in 4 other systems' },
-      {
-        label: 'What we built',
-        value:
-          'n8n orchestration layer: Shopify webhook → auto-generate shipping, update HubSpot deal, post to Slack channel, reconcile in Xero.',
-      },
-      {
-        label: 'Tech utilized',
-        badges: ['[n8n]', '[Shopify API]', '[HubSpot API]', '[Slack API]', '[REST]', '[MCP]'],
-      },
-    ],
-    result:
-      '4 manual steps eliminated per order.\n500 orders/month = 2,000 manual actions saved.\nTeam of 2 now manages what needed 4 people.',
-  },
-  {
-    titleClass: 'text-gold',
-    title: 'AI Readiness Audit',
-    preview: 'Identified ₪15,000/month recurring ROI within 48h',
-    animation: RevealAudit,
-    meta: [
-      { label: 'Client', value: 'Law firm, 45 employees' },
-      {
-        label: 'Problem',
-        value: '"We hear AI is important but don\'t know what to do first without wasting budget."',
-      },
-      {
-        label: 'What we built',
-        value:
-          '2-day audit → 12-page AI Readiness Report. 5 prioritized wins, 3-6-9 month roadmap, vendor recommendations, total budget breakdown.',
-      },
-      {
-        label: 'Tech utilized',
-        badges: ['[Workshop]', '[Process Mapping]', '[ROI Modeling]', '[Architecture Review]'],
-      },
-    ],
-    result: '₪15,000/month overhead savings identified.\n3 wins implemented in 6 weeks. Client now on monthly retainer.',
-  },
-]
-
-function Panel({ panel, index, isOpen, onToggle }) {
+function Panel({ item, index, isOpen, onToggle }) {
+  const Animation = ANIMATIONS[item.animation] || GridRise
+  const panelId = `case-panel-${item.slug}`
   return (
     <div className={`panel${isOpen ? ' open' : ''}`}>
-      <div className="panel-header" onClick={() => onToggle(index)}>
+      <div
+        className="panel-header"
+        role="button"
+        tabIndex={0}
+        aria-expanded={isOpen}
+        aria-controls={panelId}
+        onClick={() => onToggle(index)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            onToggle(index)
+          }
+        }}
+      >
         <div className="panel-title-group">
-          <span className={`panel-title ${panel.titleClass}`}>{panel.title}</span>
-          <span className="panel-preview-text">{panel.preview}</span>
+          <span className={`panel-title ${item.accent}`}>{item.title}</span>
+          <span className="panel-preview-text">{item.preview}</span>
         </div>
         <div className="panel-toggle">{isOpen ? 'Collapse −' : 'Expand +'}</div>
       </div>
-      <div className="panel-content">
+      <div className="panel-content" id={panelId}>
         <div className="panel-inner">
-          <div className="panel-animation">{isOpen && <panel.animation />}</div>
+          <div className="panel-animation">{isOpen && <Animation />}</div>
           <div className="panel-details">
             <div className="panel-meta">
-              {panel.meta.map((row, i) => (
-                <div key={i} className="panel-meta-row">
-                  <div className="panel-meta-label">{row.label}</div>
-                  <div className="panel-meta-value">
-                    {row.badges ? (
-                      <div className="panel-tech">
-                        {row.badges.map((b, j) => (
-                          <span className="tech-badge" key={j}>{b}</span>
-                        ))}
-                      </div>
-                    ) : (
-                      row.value
-                    )}
+              <div className="panel-meta-row">
+                <div className="panel-meta-label">Type</div>
+                <div className="panel-meta-value">{item.kind}</div>
+              </div>
+              <div className="panel-meta-row">
+                <div className="panel-meta-label">Status</div>
+                <div className="panel-meta-value">{item.status}</div>
+              </div>
+              <div className="panel-meta-row">
+                <div className="panel-meta-label">Problem</div>
+                <div className="panel-meta-value">{item.problem}</div>
+              </div>
+              <div className="panel-meta-row">
+                <div className="panel-meta-label">What we built</div>
+                <div className="panel-meta-value">{item.built[0]}</div>
+              </div>
+              <div className="panel-meta-row">
+                <div className="panel-meta-label">Tech</div>
+                <div className="panel-meta-value">
+                  <div className="panel-tech">
+                    {item.stack.map((t) => (
+                      <span className="tech-badge" key={t}>{t}</span>
+                    ))}
                   </div>
                 </div>
-              ))}
+              </div>
             </div>
-            <div className="panel-result">
-              {panel.result.split('\n').map((line, i) => (
-                <span key={i}>
-                  {line}
-                  {i < panel.result.split('\n').length - 1 && <br />}
-                </span>
+            <ul className="panel-result">
+              {item.results.slice(0, 2).map((r) => (
+                <li key={r}>{r}</li>
               ))}
+            </ul>
+            <div className="panel-actions">
+              <Link to={`/cases/${item.slug}`} className="panel-cta">Read the full case →</Link>
+              <Link to="/intake" className="panel-cta panel-cta-muted">Build something similar →</Link>
             </div>
-            <a href="#contact" className="panel-cta">Build Something Similar →</a>
           </div>
         </div>
       </div>
@@ -305,16 +200,18 @@ export default function Cases() {
       <div className="watermark jetbrains">04</div>
       <div className="container relative">
         <div className="section-header">
-          <div className="section-label text-gold jetbrains">// REAL WORK EXAMPLES</div>
+          <div className="section-label text-gold jetbrains">// RECENT WORK</div>
           <h2 className="section-title bebas">SEE THE SYSTEMS WE BUILD</h2>
-          <p className="section-sub text-muted">Every project below was delivered at fixed price, on schedule.</p>
+          <p className="section-sub text-muted">
+            A few things we built this year. Some are our own products, some are client work, shown without client names or data.
+          </p>
         </div>
 
         <div className="panel-container">
-          {PANELS.map((panel, i) => (
+          {CASES.map((item, i) => (
             <Panel
-              key={i}
-              panel={panel}
+              key={item.slug}
+              item={item}
               index={i}
               isOpen={openPanel === i}
               onToggle={handleToggle}
