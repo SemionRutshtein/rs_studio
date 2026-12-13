@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 const NAV_LINKS = [
   { label: 'Services', href: '#services' },
   { label: 'For Business', href: '#business' },
   { label: 'How It Works', href: '#process' },
+  { label: 'Cases', href: '#cases' },
   { label: 'Tech', href: '#tech' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -13,6 +14,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80)
@@ -33,7 +36,7 @@ export default function Navbar() {
     )
     sections.forEach(s => observer.observe(s))
     return () => observer.disconnect()
-  }, [])
+  }, [pathname])
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -97,7 +100,7 @@ export default function Navbar() {
           {NAV_LINKS.map((l, i) => (
             <li key={l.href} style={{ '--delay': `${(i + 1) * 80}ms` }}>
               <a
-                href={l.href}
+                href={isHome ? l.href : `/${l.href}`}
                 className={activeSection === l.href ? 'active' : ''}
                 onClick={closeMenu}
               >
